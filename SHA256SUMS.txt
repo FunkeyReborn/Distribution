@@ -1,3 +1,0 @@
-0957ed2114acb154cdb973e2a35a874482633d246c97170378e95c04c9a24d8d  FunkeyReborn-0.1.0-core-normal-all.zip
-18cdcedccc3fc7dca3e4acf1217ab3203d484896cc3da8f94dddf81fa6c30502  FunkeyReborn-0.1.0-core-normal-mods-all.zip
-e776ecf3602169f79ba5187feb0f43f18caeb52632ef70e68f8a4e5963668fa4  FunkeyReborn-0.1.0-core-sdk-normal-mods-all.zip
