@@ -267,17 +267,18 @@ footer a:hover{color:var(--yellow)}
 /* ========================= CONFIGURE HERE ========================= */
 const CONFIG = {
   version: "0.1.0",
+  tag: "Alpha",                       // name of the release tag the zips are attached to
   // {version} {variant} {platform} are replaced. variant: core-normal | core-hd-mods | core-normal-mods | core-sdk-hd-mods | core-sdk-normal-mods
   // platform: always "all" (one package for Windows, Linux and macOS)
-  downloadUrl: "https://github.com/FunkeyReborn/FunkeyReborn/releases/download/v{version}/FunkeyReborn-{version}-{variant}-{platform}.zip",
-  checksumsUrl: "https://github.com/FunkeyReborn/FunkeyReborn/releases/download/v{version}/SHA256SUMS.txt",
+  downloadUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/FunkeyReborn-{version}-{variant}-{platform}.zip",
+  checksumsUrl: "https://raw.githubusercontent.com/FunkeyReborn/Distribution/main/SHA256SUMS.txt",
   repoUrl: "https://github.com/FunkeyReborn/FunkeyReborn",
   docsUrl: "https://github.com/FunkeyReborn/SDK",
   issuesUrl: "https://github.com/FunkeyReborn/FunkeyReborn/issues",
   // Your own images (drop them next to index.html). If a file is missing the page uses a plain text title / its own little creatures.
   assets: { scene: "assets/scene.jpg", logo: "assets/ub_logo.png", funkeys: ["assets/funkey1.png", "assets/funkey2.png", "assets/funkey3.png"] },
   discordUrl: "",                     // leave empty to hide
-  sizes: {},                          // optional, e.g. { "core-normal-all": "215 MB" } (key = variant-platform)
+  sizes: { "core-normal-all": "1.1 GB", "core-normal-mods-all": "1.1 GB", "core-sdk-normal-mods-all": "1.1 GB" },   // key = variant-platform
   defaultLang: "en"
 };
 /* =================================================================== */
@@ -355,7 +356,7 @@ function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(
   for(const l of(navigator.languages||[navigator.language||""])){const c=(l||"").slice(0,2).toLowerCase();if(T[c])return c}return CONFIG.defaultLang}
 function state(){return{hd:document.querySelector("input[name=tex]:checked").value==="hd",mods:$("#mods").checked,sdk:$("#sdk").checked}}
 function variant(s){if(!s.hd&&!s.mods&&!s.sdk)return"core-normal";return"core-"+(s.sdk?"sdk-":"")+(s.hd?"hd":"normal")+"-mods"}
-const fill=(u,v)=>u.replaceAll("{version}",CONFIG.version).replaceAll("{variant}",v).replaceAll("{platform}","all");
+const fill=(u,v)=>u.replaceAll("{tag}",CONFIG.tag).replaceAll("{version}",CONFIG.version).replaceAll("{variant}",v).replaceAll("{platform}","all");
 function render(){
   const s=state(),v=variant(s),url=fill(CONFIG.downloadUrl,v);
   $("#ver").textContent=CONFIG.version;
