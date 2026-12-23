@@ -104,6 +104,8 @@ main{position:relative;z-index:3;margin-top:-40px}
 .opt:has(input:focus-visible){outline:4px solid var(--blue);outline-offset:3px}
 .opt.off{filter:grayscale(1);opacity:.55;cursor:not-allowed;background:#ece7d8}
 .opt.off:hover,.opt.off:active{transform:none;box-shadow:none}
+.opts.three{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sec:nth-of-type(4) .num{background:linear-gradient(180deg,#b98af0,var(--purple))}
 .opt.locked{cursor:default}
 .opt.locked:hover{transform:none;box-shadow:0 5px 0 var(--brown),0 0 0 5px color-mix(in srgb,var(--c) 55%,transparent)}
 .tag{font:700 11px var(--display);text-transform:uppercase;letter-spacing:.07em;background:var(--yellow);color:var(--brown);border-radius:8px;padding:2px 8px;border:2px solid var(--brown)}
@@ -201,7 +203,25 @@ footer a:hover{color:var(--yellow)}
     <h2 data-t="pick"></h2>
 
     <div class="sec">
-      <div class="sech"><span class="num">1</span><h3 data-t="s1"></h3><small data-t="s1h"></small></div>
+      <div class="sech"><span class="num">1</span><h3 data-t="s4"></h3><small data-t="s4h"></small></div>
+      <div class="opts three" id="oses">
+        <label class="opt c1"><input type="radio" name="os" value="windows">
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <span class="txt"><b>Windows</b><small data-t="winh"></small></span>
+          <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+        <label class="opt c4"><input type="radio" name="os" value="macos">
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="10" rx="2"/><path d="M2 18h20"/></svg></span>
+          <span class="txt"><b>macOS</b><small data-t="mach"></small></span>
+          <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+        <label class="opt c0"><input type="radio" name="os" value="linux">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="m5 8 4 4-4 4"/><path d="M12 16h7"/></svg></span>
+          <span class="txt"><b>Linux</b><small data-t="linuxh"></small></span>
+          <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sech"><span class="num">2</span><h3 data-t="s1"></h3><small data-t="s1h"></small></div>
       <div class="opts">
         <label class="opt locked c0"><input type="checkbox" checked disabled>
           <span class="ico"><svg viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5Z"/><path d="m3 8 0 8 9 5 9-5 0-8"/><path d="M12 13v8"/></svg></span>
@@ -211,21 +231,21 @@ footer a:hover{color:var(--yellow)}
     </div>
 
     <div class="sec">
-      <div class="sech"><span class="num">2</span><h3 data-t="s2"></h3><small data-t="s2h"></small></div>
+      <div class="sech"><span class="num">3</span><h3 data-t="s2"></h3><small data-t="s2h"></small></div>
       <div class="opts">
         <label class="opt c1"><input type="radio" name="tex" value="normal" checked>
           <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
           <span class="txt"><b data-t="texN"></b><small data-t="texNh"></small></span>
           <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>
-        <label class="opt c2 off" aria-disabled="true"><input type="radio" name="tex" value="hd" disabled>
+        <label class="opt c2" id="hdopt"><input type="radio" name="tex" value="hd">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg></span>
-          <span class="txt"><b>HD <span class="tag" data-t="hdtag"></span></b><small data-t="texHh"></small></span>
+          <span class="txt"><b>HD <span class="tag" id="hdtag" data-t="hdtag" hidden></span></b><small data-t="texHh"></small></span>
           <span class="chk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></label>
       </div>
     </div>
 
     <div class="sec">
-      <div class="sech"><span class="num">3</span><h3 data-t="s3"></h3><small data-t="s3h"></small></div>
+      <div class="sech"><span class="num">4</span><h3 data-t="s3"></h3><small data-t="s3h"></small></div>
       <div class="opts">
         <label class="opt c3"><input type="checkbox" id="mods">
           <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m16.2 7.8 2.8-2.8"/><path d="M18 12h4"/><path d="m16.2 16.2 2.8 2.8"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg></span>
@@ -239,6 +259,7 @@ footer a:hover{color:var(--yellow)}
       <p class="note" id="auto" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-t="auto"></span></p>
     </div>
 
+    <p class="note" id="soon" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-t="soon"></span></p>
     <div class="sumbar">
       <div class="l"><div class="k" data-t="yourPack"></div><div class="chips" id="chips"></div><div class="file" id="sumF"></div></div>
       <div class="btns"><a class="btn ghost" id="sums" target="_blank" rel="noopener" data-t="checksums"></a>
@@ -248,7 +269,6 @@ footer a:hover{color:var(--yellow)}
 
   <section class="panel install">
     <h2 data-t="afterT" style="color:var(--cream);-webkit-text-stroke:5px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 rgba(79,39,12,.4);letter-spacing:.035em"></h2>
-    <div class="tabs" id="tabs" role="tablist"></div>
     <ol class="steps" id="steps"></ol>
     <div class="os-note" id="osnote"></div>
     <p class="fresh" data-t="fresh"></p>
@@ -266,10 +286,10 @@ footer a:hover{color:var(--yellow)}
 <script>
 /* ========================= CONFIGURE HERE ========================= */
 const CONFIG = {
-  version: "0.1.0",
-  tag: "Alpha",                       // name of the release tag the zips are attached to
+  version: "0.2.0",
+  tag: "Beta",                        // name of the release tag the zips are attached to
   // {version} {variant} {platform} are replaced. variant: core-normal | core-hd-mods | core-normal-mods | core-sdk-hd-mods | core-sdk-normal-mods
-  // platform: always "all" (one package for Windows, Linux and macOS)
+  // platform: windows | macos | linux. No HD package for Linux for now (see noHd).
   downloadUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/FunkeyReborn-{version}-{variant}-{platform}.zip",
   checksumsUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/SHA256SUMS.txt",
   repoUrl: "https://github.com/FunkeyReborn/FunkeyReborn",
@@ -278,101 +298,100 @@ const CONFIG = {
   // Your own images (drop them next to index.html). If a file is missing the page uses a plain text title / its own little creatures.
   assets: { scene: "assets/scene.jpg", logo: "assets/ub_logo.png", funkeys: ["assets/funkey1.png", "assets/funkey2.png", "assets/funkey3.png"] },
   discordUrl: "",                     // leave empty to hide
-  sizes: { "core-normal-all": "1.1 GB", "core-normal-mods-all": "1.1 GB", "core-sdk-normal-mods-all": "1.1 GB" },   // key = variant-platform
+// the page asks GitHub which files the release really holds, and their sizes; what is not there yet leads to releasesUrl
+  releaseApi: "https://api.github.com/repos/FunkeyReborn/Distribution/releases/tags/{tag}",
+  releasesUrl: "https://github.com/FunkeyReborn/Distribution/releases",
+  noHd: ["linux"],
+  sizes: { normal: "~0.9 GB", hd: "~2.1 GB" },   // only shown when GitHub does not answer
   defaultLang: "en"
 };
 /* =================================================================== */
 
 const T = {
-en:{chips:"Included",sys:"Works on",pick:"Build your package",tabsT:"Start it on",step:"Step",fresh:"New here? Everything here is also explained in the package (START_HERE.txt).",name:"English",title:"Get FunkeyReborn",subtitle:"Pick what you want and download one package. Python is included, nothing else to install.",
+en:{chips:"Included",sys:"Works on",pick:"Build your package",tabsT:"Start it on",step:"Step",fresh:"New here? Everything here is also explained in the package (START_HERE.txt).",name:"English",title:"Get FunkeyReborn",subtitle:"Pick your system and what you want, and download one package. The game and Python are inside, nothing else to install.",
  s1:"Core",s1h:"The launcher, mod loader, F8 menu, widescreen and language support.",core:"FunkeyReborn core",coreh:"Launcher, essential mods, Ruffle. Always included.",required:"required",
- s2:"Textures",s2h:"Original look, or the upscaled HD pack.",texN:"Original",texNh:"The game as it shipped. Smallest download.",hdtag:"unavailable for now",texHh:"Upscaled artwork. Not available yet: the pack is too large to host for now.",
+ s2:"Textures",s2h:"Original look, or the upscaled HD pack.",texN:"Original",texNh:"The game as it shipped. Smallest download.",hdtag:"not for Linux yet",texHh:"Upscaled artwork. A much bigger download, for Windows and macOS.",
  s3:"Extras",s3h:"Optional add-ons.",mods:"Extra mods",modsh:"Weather, day/night, seasons, comfort, cribs and more.",sdkh:"Tools, docs and examples to make your own mods and zones.",
  auto:"HD textures and the SDK need the extra mods, so they were switched on for you.",
- s4:"Your system",s4h:"One package works everywhere; pick a single system for a smaller file.",all:"All systems",allh:"Windows, Linux and macOS in one zip (recommended)",
- win:"Windows",winh:"Windows 10 or later, 64-bit",linux:"Linux",linuxh:"64-bit (x86_64)",marm:"macOS - Apple Silicon",marmh:"M1, M2, M3 and newer",mintel:"macOS - Intel",mintelh:"Older Intel Macs",
+ s4:"Your system",s4h:"Each system has its own package.",win:"Windows",winh:"Windows 10 or later, 64-bit",linux:"Linux",linuxh:"64-bit (x86_64)",
  detected:"We think you are on {os}.",download:"Download",checksums:"Checksums",
  yourPack:"Your package",afterT:"After the download",
- st:["Install U.B. Funkeys the usual way (you need the game folder with <code>Main.swf</code>), or use the folder from the package.","Extract the zip. {gamenote}","Start <code>{starter}</code>. The first start prepares the mods, then press <b>F8</b> in game."],
- gamenote:"Merge it into the game folder, next to <code>Main.swf</code>.",
+ st:["Extract the zip where you like.", "Start <code>{starter}</code>. The first start takes a little longer.", "Choose <b>Create player</b>, then press <b>F8</b> in game for the menu. To keep your saves of the alpha, copy the folder <code>data/&lt;your name&gt;</code> and the file <code>data/system/users.rdf</code>."],
+ soon:"This package is not online yet. The button opens the list of releases.",mach:"One package for Apple Silicon and Intel",
  macnote:"macOS: the app is not signed. Once, in Terminal: <code>xattr -dr com.apple.quarantine \"&lt;game folder&gt;\"</code>, then right-click the app and choose Open.",
  linuxnote:"Linux: if it does not start, run <code>chmod +x Play_FunkeyReborn</code> first. A Chromium-based browser gives the best window.",
  winnote:"Windows: if SmartScreen warns, choose More info, then Run anyway.",
  repo:"Source on GitHub",docs:"Docs",issues:"Report a problem",foot:"Fan project, not affiliated with the original game's publisher."},
-fr:{chips:"Inclus",sys:"Fonctionne sur",pick:"Compose ton paquet",tabsT:"Lancer sur",step:"Étape",fresh:"Nouveau ? Tout est aussi expliqué dans le paquet (START_HERE.txt).",name:"Français",title:"Télécharger FunkeyReborn",subtitle:"Choisis ce que tu veux et télécharge un seul paquet. Python est inclus, rien d'autre à installer.",
+fr:{chips:"Inclus",sys:"Fonctionne sur",pick:"Compose ton paquet",tabsT:"Lancer sur",step:"Étape",fresh:"Nouveau ? Tout est aussi expliqué dans le paquet (START_HERE.txt).",name:"Français",title:"Télécharger FunkeyReborn",subtitle:"Choisis ton système et ce que tu veux, et télécharge un seul paquet. Le jeu et Python sont dedans, rien d'autre à installer.",
  s1:"Cœur",s1h:"Le lanceur, le chargeur de mods, le menu F8, le grand écran et les langues.",core:"Cœur FunkeyReborn",coreh:"Lanceur, mods essentiels, Ruffle. Toujours inclus.",required:"obligatoire",
- s2:"Textures",s2h:"Le rendu d'origine ou le pack HD amélioré.",texN:"Originales",texNh:"Le jeu tel qu'il était. Téléchargement le plus léger.",hdtag:"indisponible pour l'instant",texHh:"Images améliorées. Pas encore disponible : le pack est trop lourd à héberger pour l'instant.",
+ s2:"Textures",s2h:"Le rendu d'origine ou le pack HD amélioré.",texN:"Originales",texNh:"Le jeu tel qu'il était. Téléchargement le plus léger.",hdtag:"pas encore sur Linux",texHh:"Images améliorées. Téléchargement bien plus lourd, pour Windows et macOS.",
  s3:"Extras",s3h:"Ajouts facultatifs.",mods:"Mods supplémentaires",modsh:"Météo, jour/nuit, saisons, confort, cribs et plus.",sdkh:"Outils, docs et exemples pour créer tes mods et zones.",
  auto:"Les textures HD et le SDK demandent les mods supplémentaires : ils ont été activés pour toi.",
- s4:"Ton système",s4h:"Un seul paquet marche partout ; choisis un seul système pour un fichier plus léger.",all:"Tous les systèmes",allh:"Windows, Linux et macOS dans un seul zip (conseillé)",
- win:"Windows",winh:"Windows 10 ou plus, 64 bits",linux:"Linux",linuxh:"64 bits (x86_64)",marm:"macOS - Apple Silicon",marmh:"M1, M2, M3 et plus récents",mintel:"macOS - Intel",mintelh:"Anciens Mac Intel",
+ s4:"Ton système",s4h:"Chaque système a son paquet.",win:"Windows",winh:"Windows 10 ou plus, 64 bits",linux:"Linux",linuxh:"64 bits (x86_64)",
  detected:"Tu sembles être sur {os}.",download:"Télécharger",checksums:"Sommes de contrôle",
  yourPack:"Ton paquet",afterT:"Après le téléchargement",
- st:["Installe U.B. Funkeys normalement (il faut le dossier du jeu avec <code>Main.swf</code>), ou utilise le dossier du paquet.","Extrais le zip. {gamenote}","Lance <code>{starter}</code>. Le premier démarrage prépare les mods, puis appuie sur <b>F8</b> en jeu."],
- gamenote:"Fusionne-le avec le dossier du jeu, à côté de <code>Main.swf</code>.",
+ st:["Extrais le zip où tu veux.", "Lance <code>{starter}</code>. Le premier démarrage est un peu plus long.", "Choisis <b>Create player</b>, puis appuie sur <b>F8</b> en jeu pour le menu. Pour garder tes sauvegardes de l'alpha, copie le dossier <code>data/&lt;ton nom&gt;</code> et le fichier <code>data/system/users.rdf</code>."],
+ soon:"Ce paquet n'est pas encore en ligne. Le bouton ouvre la liste des versions.",mach:"Un seul paquet pour Apple Silicon et Intel",
  macnote:"macOS : l'app n'est pas signée. Une fois, dans Terminal : <code>xattr -dr com.apple.quarantine \"&lt;dossier du jeu&gt;\"</code>, puis clic droit sur l'app et Ouvrir.",
  linuxnote:"Linux : si ça ne démarre pas, lance d'abord <code>chmod +x Play_FunkeyReborn</code>. Un navigateur basé sur Chromium donne la meilleure fenêtre.",
  winnote:"Windows : si SmartScreen avertit, choisis Informations complémentaires, puis Exécuter quand même.",
  repo:"Code source sur GitHub",docs:"Documentation",issues:"Signaler un problème",foot:"Projet de fans, sans lien avec l'éditeur du jeu d'origine."},
-es:{chips:"Incluido",sys:"Funciona en",pick:"Crea tu paquete",tabsT:"Iniciar en",step:"Paso",fresh:"¿Nuevo? Todo esto también está explicado en el paquete (START_HERE.txt).",name:"Español",title:"Descarga FunkeyReborn",subtitle:"Elige lo que quieras y descarga un solo paquete. Python va incluido, no hay nada más que instalar.",
+es:{chips:"Incluido",sys:"Funciona en",pick:"Crea tu paquete",tabsT:"Iniciar en",step:"Paso",fresh:"¿Nuevo? Todo esto también está explicado en el paquete (START_HERE.txt).",name:"Español",title:"Descarga FunkeyReborn",subtitle:"Elige tu sistema y lo que quieras, y descarga un solo paquete. El juego y Python van dentro, no hay que instalar nada más.",
  s1:"Núcleo",s1h:"El lanzador, el cargador de mods, el menú F8, pantalla panorámica e idiomas.",core:"Núcleo de FunkeyReborn",coreh:"Lanzador, mods esenciales, Ruffle. Siempre incluido.",required:"obligatorio",
- s2:"Texturas",s2h:"El aspecto original o el paquete HD mejorado.",texN:"Originales",texNh:"El juego tal como era. La descarga más ligera.",hdtag:"no disponible por ahora",texHh:"Gráficos mejorados. Aún no disponible: el paquete es demasiado grande para alojarlo por ahora.",
+ s2:"Texturas",s2h:"El aspecto original o el paquete HD mejorado.",texN:"Originales",texNh:"El juego tal como era. La descarga más ligera.",hdtag:"aún no en Linux",texHh:"Imágenes mejoradas. Descarga mucho más grande, para Windows y macOS.",
  s3:"Extras",s3h:"Complementos opcionales.",mods:"Mods adicionales",modsh:"Clima, día/noche, estaciones, comodidad, cribs y más.",sdkh:"Herramientas, documentación y ejemplos para crear tus propios mods y zonas.",
  auto:"Las texturas HD y el SDK necesitan los mods adicionales, así que se activaron por ti.",
- s4:"Tu sistema",s4h:"Un paquete sirve para todo; elige un solo sistema para un archivo más pequeño.",all:"Todos los sistemas",allh:"Windows, Linux y macOS en un solo zip (recomendado)",
- win:"Windows",winh:"Windows 10 o posterior, 64 bits",linux:"Linux",linuxh:"64 bits (x86_64)",marm:"macOS - Apple Silicon",marmh:"M1, M2, M3 y posteriores",mintel:"macOS - Intel",mintelh:"Mac Intel antiguos",
+ s4:"Tu sistema",s4h:"Cada sistema tiene su paquete.",win:"Windows",winh:"Windows 10 o posterior, 64 bits",linux:"Linux",linuxh:"64 bits (x86_64)",
  detected:"Parece que usas {os}.",download:"Descargar",checksums:"Sumas de verificación",
  yourPack:"Tu paquete",afterT:"Después de la descarga",
- st:["Instala U.B. Funkeys como siempre (necesitas la carpeta del juego con <code>Main.swf</code>) o usa la carpeta del paquete.","Extrae el zip. {gamenote}","Abre <code>{starter}</code>. El primer inicio prepara los mods; luego pulsa <b>F8</b> en el juego."],
- gamenote:"Combínalo con la carpeta del juego, junto a <code>Main.swf</code>.",
+ st:["Extrae el zip donde quieras.", "Abre <code>{starter}</code>. El primer inicio tarda un poco más.", "Elige <b>Create player</b> y pulsa <b>F8</b> en el juego para el menú. Para conservar tus partidas de la alpha, copia la carpeta <code>data/&lt;tu nombre&gt;</code> y el archivo <code>data/system/users.rdf</code>."],
+ soon:"Este paquete todavía no está en línea. El botón abre la lista de versiones.",mach:"Un solo paquete para Apple Silicon e Intel",
  macnote:"macOS: la app no está firmada. Una vez, en Terminal: <code>xattr -dr com.apple.quarantine \"&lt;carpeta del juego&gt;\"</code>, luego clic derecho en la app y Abrir.",
  linuxnote:"Linux: si no arranca, ejecuta antes <code>chmod +x Play_FunkeyReborn</code>. Un navegador basado en Chromium da la mejor ventana.",
  winnote:"Windows: si SmartScreen avisa, elige Más información y luego Ejecutar de todos modos.",
  repo:"Código en GitHub",docs:"Documentación",issues:"Informar de un problema",foot:"Proyecto de fans, sin relación con el editor del juego original."},
-de:{chips:"Enthalten",sys:"Läuft auf",pick:"Stelle dein Paket zusammen",tabsT:"Starten unter",step:"Schritt",fresh:"Neu hier? Alles steht auch im Paket (START_HERE.txt).",name:"Deutsch",title:"FunkeyReborn herunterladen",subtitle:"Wähle aus, was du willst, und lade ein einziges Paket. Python ist enthalten, sonst musst du nichts installieren.",
+de:{chips:"Enthalten",sys:"Läuft auf",pick:"Stelle dein Paket zusammen",tabsT:"Starten unter",step:"Schritt",fresh:"Neu hier? Alles steht auch im Paket (START_HERE.txt).",name:"Deutsch",title:"FunkeyReborn herunterladen",subtitle:"Wähle dein System und was du willst, und lade ein einziges Paket. Spiel und Python sind enthalten, sonst musst du nichts installieren.",
  s1:"Kern",s1h:"Der Starter, der Mod-Lader, das F8-Menü, Breitbild und Sprachen.",core:"FunkeyReborn-Kern",coreh:"Starter, wichtige Mods, Ruffle. Immer enthalten.",required:"erforderlich",
- s2:"Texturen",s2h:"Originaloptik oder das hochskalierte HD-Paket.",texN:"Original",texNh:"Das Spiel wie ausgeliefert. Kleinster Download.",hdtag:"vorerst nicht verfügbar",texHh:"Hochskalierte Grafiken. Noch nicht verfügbar: Das Paket ist vorerst zu groß zum Hosten.",
+ s2:"Texturen",s2h:"Originaloptik oder das hochskalierte HD-Paket.",texN:"Original",texNh:"Das Spiel wie ausgeliefert. Kleinster Download.",hdtag:"noch nicht für Linux",texHh:"Hochskalierte Grafiken. Deutlich größerer Download, für Windows und macOS.",
  s3:"Extras",s3h:"Optionale Erweiterungen.",mods:"Zusatz-Mods",modsh:"Wetter, Tag/Nacht, Jahreszeiten, Komfort, Cribs und mehr.",sdkh:"Werkzeuge, Doku und Beispiele, um eigene Mods und Zonen zu bauen.",
  auto:"HD-Texturen und das SDK brauchen die Zusatz-Mods, deshalb wurden sie für dich eingeschaltet.",
- s4:"Dein System",s4h:"Ein Paket läuft überall; wähle ein einzelnes System für eine kleinere Datei.",all:"Alle Systeme",allh:"Windows, Linux und macOS in einer Zip-Datei (empfohlen)",
- win:"Windows",winh:"Windows 10 oder neuer, 64 Bit",linux:"Linux",linuxh:"64 Bit (x86_64)",marm:"macOS - Apple Silicon",marmh:"M1, M2, M3 und neuer",mintel:"macOS - Intel",mintelh:"Ältere Intel-Macs",
+ s4:"Dein System",s4h:"Jedes System hat sein eigenes Paket.",win:"Windows",winh:"Windows 10 oder neuer, 64 Bit",linux:"Linux",linuxh:"64 Bit (x86_64)",
  detected:"Du scheinst {os} zu nutzen.",download:"Herunterladen",checksums:"Prüfsummen",
  yourPack:"Dein Paket",afterT:"Nach dem Download",
- st:["Installiere U.B. Funkeys wie gewohnt (du brauchst den Spielordner mit <code>Main.swf</code>) oder nutze den Ordner aus dem Paket.","Entpacke die Zip-Datei. {gamenote}","Starte <code>{starter}</code>. Beim ersten Start werden die Mods vorbereitet, dann drücke im Spiel <b>F8</b>."],
- gamenote:"Füge sie in den Spielordner ein, neben <code>Main.swf</code>.",
+ st:["Entpacke die Zip-Datei, wo du willst.", "Starte <code>{starter}</code>. Der erste Start dauert etwas länger.", "Wähle <b>Create player</b> und drücke im Spiel <b>F8</b> für das Menü. Um deine Spielstände der Alpha zu behalten, kopiere den Ordner <code>data/&lt;dein Name&gt;</code> und die Datei <code>data/system/users.rdf</code>."],
+ soon:"Dieses Paket ist noch nicht online. Der Knopf öffnet die Liste der Versionen.",mach:"Ein Paket für Apple Silicon und Intel",
  macnote:"macOS: Die App ist nicht signiert. Einmal im Terminal: <code>xattr -dr com.apple.quarantine \"&lt;Spielordner&gt;\"</code>, dann Rechtsklick auf die App und Öffnen.",
  linuxnote:"Linux: Startet es nicht, führe zuerst <code>chmod +x Play_FunkeyReborn</code> aus. Ein Chromium-Browser liefert das beste Fenster.",
  winnote:"Windows: Warnt SmartScreen, wähle Weitere Informationen und dann Trotzdem ausführen.",
  repo:"Quellcode auf GitHub",docs:"Dokumentation",issues:"Problem melden",foot:"Fan-Projekt, nicht mit dem Herausgeber des Originalspiels verbunden."}
 };
 
-const OSES=[["win","win","FunkeyReborn.exe"],["mac","macOS","FunkeyReborn.app"],["linux","linux","Play_FunkeyReborn"]];
+const STARTER={windows:"FunkeyReborn.exe",macos:"FunkeyReborn.app",linux:"./Play_FunkeyReborn"},NOTE={windows:"winnote",macos:"macnote",linux:"linuxnote"},OSNAME={windows:"Windows",macos:"macOS",linux:"Linux"};
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=CONFIG.defaultLang, osTab="win", autoFlag=false;
+let lang=CONFIG.defaultLang, autoFlag=false, files=null;   // files: name -> bytes, what the release holds (null = not known)
 const tr=k=>(T[lang][k]??T.en[k]??k);
-function detectOS(){const u=(navigator.userAgent||"")+" "+(navigator.platform||"");if(/Android|iPhone|iPad/i.test(u))return null;if(/Win/i.test(u))return"win";if(/Mac/i.test(u))return"mac";if(/Linux|X11/i.test(u))return"linux";return null}
+function detectOS(){const u=(navigator.userAgent||"")+" "+(navigator.platform||"");if(/Android|iPhone|iPad/i.test(u))return null;if(/Win/i.test(u))return"windows";if(/Mac/i.test(u))return"macos";if(/Linux|X11/i.test(u))return"linux";return null}
 function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(q&&T[q])return q;const s=store.get("fr_lang");if(s&&T[s])return s;
   for(const l of(navigator.languages||[navigator.language||""])){const c=(l||"").slice(0,2).toLowerCase();if(T[c])return c}return CONFIG.defaultLang}
-function state(){return{hd:document.querySelector("input[name=tex]:checked").value==="hd",mods:$("#mods").checked,sdk:$("#sdk").checked}}
+function state(){return{os:document.querySelector("input[name=os]:checked").value,hd:document.querySelector("input[name=tex]:checked").value==="hd",mods:$("#mods").checked,sdk:$("#sdk").checked}}
 function variant(s){if(!s.hd&&!s.mods&&!s.sdk)return"core-normal";return"core-"+(s.sdk?"sdk-":"")+(s.hd?"hd":"normal")+"-mods"}
-const fill=(u,v)=>u.replaceAll("{tag}",CONFIG.tag).replaceAll("{version}",CONFIG.version).replaceAll("{variant}",v).replaceAll("{platform}","all");
+const fill=(u,v,o)=>u.replaceAll("{tag}",CONFIG.tag).replaceAll("{version}",CONFIG.version).replaceAll("{variant}",v).replaceAll("{platform}",o);
+const human=b=>b>=1e9?(b/1e9).toFixed(1)+" GB":Math.round(b/1e6)+" MB";
 function render(){
-  const s=state(),v=variant(s),url=fill(CONFIG.downloadUrl,v);
-  $("#ver").textContent=CONFIG.version;
+  const os=document.querySelector("input[name=os]:checked").value,noHd=CONFIG.noHd.includes(os),hd=document.querySelector("input[name=tex][value=hd]");
+  if(noHd&&hd.checked)document.querySelector("input[name=tex][value=normal]").checked=true;
+  hd.disabled=noHd;$("#hdopt").classList.toggle("off",noHd);$("#hdopt").setAttribute("aria-disabled",noHd);$("#hdtag").hidden=!noHd;
+  const s=state(),v=variant(s),url=fill(CONFIG.downloadUrl,v,os),name=url.split("/").pop(),there=!files||name in files;
+  $("#ver").textContent=CONFIG.version+" "+CONFIG.tag.toLowerCase();
   $("#auto").hidden=!(autoFlag&&(s.hd||s.sdk));
-  $("#dl").href=url;$("#sumF").textContent=url.split("/").pop();
-  const sz=CONFIG.sizes[v+"-all"];$("#size").textContent=sz?" · "+sz:"";
-  $("#sums").href=fill(CONFIG.checksumsUrl,v);$("#sums").hidden=!CONFIG.checksumsUrl;
-  const chips=[tr("core"),s.hd?"HD":tr("texN"),s.mods?tr("mods"):null,s.sdk?"SDK":null].filter(Boolean);
+  $("#dl").href=there?url:CONFIG.releasesUrl;$("#sumF").textContent=name;$("#soon").hidden=there;
+  $("#size").textContent=files?(there?" · "+human(files[name]):""):" · "+CONFIG.sizes[s.hd?"hd":"normal"];
+  $("#sums").href=fill(CONFIG.checksumsUrl,v,os);$("#sums").hidden=!CONFIG.checksumsUrl||!there;
+  const chips=[OSNAME[os],tr("core"),s.hd?"HD":tr("texN"),s.mods?tr("mods"):null,s.sdk?"SDK":null].filter(Boolean);
   $("#chips").innerHTML=chips.map(c=>"<span>"+c+"</span>").join("");
-  // install tabs
-  const tabs=$("#tabs");tabs.innerHTML="";
-  for(const[id,k,st]of OSES){const b=document.createElement("button");b.setAttribute("role","tab");b.setAttribute("aria-selected",id===osTab);
-    b.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'+(k==="macOS"?"macOS":tr(k));b.onclick=()=>{osTab=id;render()};tabs.appendChild(b)}
-  const starter=OSES.find(o=>o[0]===osTab)[2];
-  $("#steps").innerHTML=tr("st").map(x=>"<li><div>"+x.replace("{gamenote}",tr("gamenote")).replace("{starter}",starter)+"</div></li>").join("");
-  $("#osnote").innerHTML={win:tr("winnote"),mac:tr("macnote"),linux:tr("linuxnote")}[osTab];
+  $("#steps").innerHTML=tr("st").map(x=>"<li><div>"+x.replace("{starter}",STARTER[os])+"</div></li>").join("");
+  $("#osnote").innerHTML=tr(NOTE[os]);
   document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=tr(e.dataset.t));
   document.querySelector(".hero h1").dataset.text=tr("title");
   $("#lRepo").href=CONFIG.repoUrl;$("#lDocs").href=CONFIG.docsUrl;$("#lIssues").href=CONFIG.issuesUrl;
@@ -381,12 +400,14 @@ function render(){
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
 }
 function init(){
-  lang=pickLang();osTab=detectOS()||"win";
+  lang=pickLang();document.querySelector("input[name=os][value="+(detectOS()||"windows")+"]").checked=true;
+  document.querySelectorAll("input[name=os]").forEach(i=>i.addEventListener("change",render));
   const lb=$("#langs");for(const k of Object.keys(T)){const b=document.createElement("button");b.textContent=T[k].name;b.dataset.l=k;b.onclick=()=>{lang=k;store.set("fr_lang",k);render()};lb.appendChild(b)}
   document.querySelectorAll("input[name=tex]").forEach(i=>i.addEventListener("change",()=>{if(i.value==="hd"){$("#mods").checked=true;autoFlag=true}else autoFlag=state().sdk;render()}));
   $("#sdk").addEventListener("change",()=>{if($("#sdk").checked){$("#mods").checked=true;autoFlag=true}else autoFlag=state().hd;render()});
   $("#mods").addEventListener("change",()=>{if(!$("#mods").checked){if(state().hd)document.querySelector("input[name=tex][value=normal]").checked=true;$("#sdk").checked=false;autoFlag=false}render()});
   render();
+  fetch(fill(CONFIG.releaseApi,"","")).then(r=>r.status===404?{assets:[]}:r.ok?r.json():null).then(j=>{if(j){files={};for(const a of j.assets||[])if(a.state!=="starter")files[a.name]=a.size;render()}}).catch(()=>{});
 }
 (function(){
   const A=CONFIG.assets||{};
