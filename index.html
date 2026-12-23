@@ -287,7 +287,7 @@ footer a:hover{color:var(--yellow)}
 /* ========================= CONFIGURE HERE ========================= */
 const CONFIG = {
   version: "0.2.0",
-  tag: "Beta",                        // name of the release tag the zips are attached to
+  tag: "1.0.0",                      // name of the release tag the zips are attached to
   // {version} {variant} {platform} are replaced. variant: core-normal | core-hd-mods | core-normal-mods | core-sdk-hd-mods | core-sdk-normal-mods
   // platform: windows | macos | linux. No HD package for Linux for now (see noHd).
   downloadUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/FunkeyReborn-{version}-{variant}-{platform}.zip",
@@ -299,7 +299,8 @@ const CONFIG = {
   assets: { scene: "assets/scene.jpg", logo: "assets/ub_logo.png", funkeys: ["assets/funkey1.png", "assets/funkey2.png", "assets/funkey3.png"] },
   discordUrl: "",                     // leave empty to hide
 // the page asks GitHub which files the release really holds, and their sizes; what is not there yet leads to releasesUrl
-  releaseApi: "https://api.github.com/repos/FunkeyReborn/Distribution/releases/tags/{tag}",
+  // whatever the name of its tag: the newest release that has zips of this version
+  releaseApi: "https://api.github.com/repos/FunkeyReborn/Distribution/releases",
   releasesUrl: "https://github.com/FunkeyReborn/Distribution/releases",
   noHd: ["linux"],
   sizes: { normal: "~0.9 GB", hd: "~2.1 GB" },   // only shown when GitHub does not answer
@@ -369,7 +370,7 @@ de:{chips:"Enthalten",sys:"Läuft auf",pick:"Stelle dein Paket zusammen",tabsT:"
 const STARTER={windows:"FunkeyReborn.exe",macos:"FunkeyReborn.app",linux:"./Play_FunkeyReborn"},NOTE={windows:"winnote",macos:"macnote",linux:"linuxnote"},OSNAME={windows:"Windows",macos:"macOS",linux:"Linux"};
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=CONFIG.defaultLang, autoFlag=false, files=null;   // files: name -> bytes, what the release holds (null = not known)
+let lang=CONFIG.defaultLang, autoFlag=false, files=null, urls={};   // files: name -> bytes, what the release holds (null = not known)
 const tr=k=>(T[lang][k]??T.en[k]??k);
 function detectOS(){const u=(navigator.userAgent||"")+" "+(navigator.platform||"");if(/Android|iPhone|iPad/i.test(u))return null;if(/Win/i.test(u))return"windows";if(/Mac/i.test(u))return"macos";if(/Linux|X11/i.test(u))return"linux";return null}
 function pickLang(){const q=new URLSearchParams(location.search).get("lang");if(q&&T[q])return q;const s=store.get("fr_lang");if(s&&T[s])return s;
@@ -383,11 +384,11 @@ function render(){
   if(noHd&&hd.checked)document.querySelector("input[name=tex][value=normal]").checked=true;
   hd.disabled=noHd;$("#hdopt").classList.toggle("off",noHd);$("#hdopt").setAttribute("aria-disabled",noHd);$("#hdtag").hidden=!noHd;
   const s=state(),v=variant(s),url=fill(CONFIG.downloadUrl,v,os),name=url.split("/").pop(),there=!files||name in files;
-  $("#ver").textContent=CONFIG.version+" "+CONFIG.tag.toLowerCase();
+  $("#ver").textContent=CONFIG.version+" beta";
   $("#auto").hidden=!(autoFlag&&(s.hd||s.sdk));
-  $("#dl").href=there?url:CONFIG.releasesUrl;$("#sumF").textContent=name;$("#soon").hidden=there;
+  $("#dl").href=there?(urls[name]||url):CONFIG.releasesUrl;$("#sumF").textContent=name;$("#soon").hidden=there;
   $("#size").textContent=files?(there?" · "+human(files[name]):""):" · "+CONFIG.sizes[s.hd?"hd":"normal"];
-  $("#sums").href=fill(CONFIG.checksumsUrl,v,os);$("#sums").hidden=!CONFIG.checksumsUrl||!there;
+  $("#sums").href=urls["SHA256SUMS.txt"]||fill(CONFIG.checksumsUrl,v,os);$("#sums").hidden=!CONFIG.checksumsUrl||!there;
   const chips=[OSNAME[os],tr("core"),s.hd?"HD":tr("texN"),s.mods?tr("mods"):null,s.sdk?"SDK":null].filter(Boolean);
   $("#chips").innerHTML=chips.map(c=>"<span>"+c+"</span>").join("");
   $("#steps").innerHTML=tr("st").map(x=>"<li><div>"+x.replace("{starter}",STARTER[os])+"</div></li>").join("");
@@ -407,7 +408,9 @@ function init(){
   $("#sdk").addEventListener("change",()=>{if($("#sdk").checked){$("#mods").checked=true;autoFlag=true}else autoFlag=state().hd;render()});
   $("#mods").addEventListener("change",()=>{if(!$("#mods").checked){if(state().hd)document.querySelector("input[name=tex][value=normal]").checked=true;$("#sdk").checked=false;autoFlag=false}render()});
   render();
-  fetch(fill(CONFIG.releaseApi,"","")).then(r=>r.status===404?{assets:[]}:r.ok?r.json():null).then(j=>{if(j){files={};for(const a of j.assets||[])if(a.state!=="starter")files[a.name]=a.size;render()}}).catch(()=>{});
+  fetch(CONFIG.releaseApi).then(r=>r.ok?r.json():null).then(j=>{if(!Array.isArray(j))return;
+    const mine=a=>a.name.startsWith("FunkeyReborn-"+CONFIG.version+"-"),rel=j.find(r=>(r.assets||[]).some(mine));
+    files={};for(const a of rel?rel.assets:[])if(a.state!=="starter"){files[a.name]=a.size;urls[a.name]=a.browser_download_url}render()}).catch(()=>{});
 }
 (function(){
   const A=CONFIG.assets||{};
