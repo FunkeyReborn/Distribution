@@ -267,6 +267,14 @@ footer a:hover{color:var(--yellow)}
     </div>
   </section>
 
+  <section class="panel install" id="android">
+    <h2 data-t="andT" style="color:var(--cream);-webkit-text-stroke:5px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 rgba(79,39,12,.4);letter-spacing:.035em"></h2>
+    <p class="fresh" data-t="andP"></p>
+    <ol class="steps" id="andsteps"></ol>
+    <p class="fresh"><a class="btn" id="andDl" download><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span data-t="andB"></span></a>
+      <a class="btn ghost" id="andDoc" target="_blank" rel="noopener" data-t="andD"></a></p>
+  </section>
+
   <section class="panel install">
     <h2 data-t="afterT" style="color:var(--cream);-webkit-text-stroke:5px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 rgba(79,39,12,.4);letter-spacing:.035em"></h2>
     <ol class="steps" id="steps"></ol>
@@ -292,6 +300,8 @@ const CONFIG = {
   // platform: windows | macos | linux. No HD package for Linux for now (see noHd).
   downloadUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/FunkeyReborn-{version}-{variant}-{platform}.zip",
   checksumsUrl: "https://github.com/FunkeyReborn/Distribution/releases/download/{tag}/SHA256SUMS.txt",
+  androidKit: "android/FunkeyAndroid.zip",   // the build kit: no game files in it
+  androidDoc: "https://github.com/FunkeyReborn/FunkeyAndroid#make-your-apk",
   repoUrl: "https://github.com/FunkeyReborn/FunkeyReborn",
   docsUrl: "https://github.com/FunkeyReborn/SDK",
   issuesUrl: "https://github.com/FunkeyReborn/FunkeyReborn/issues",
@@ -309,7 +319,7 @@ const CONFIG = {
 /* =================================================================== */
 
 const T = {
-en:{chips:"Included",sys:"Works on",pick:"Build your package",tabsT:"Start it on",step:"Step",fresh:"New here? Everything here is also explained in the package (START_HERE.txt).",name:"English",title:"Get FunkeyReborn",subtitle:"Pick your system and what you want, and download one package. The game and Python are inside, nothing else to install.",
+en:{andT:"Android (beta)",andP:"Play offline on your phone, with the local server and the mods built in. You make the APK on your PC from your own copy of the game, for your own use.",andSt:["Download the Android kit and unpack it. You need Python 3.10 or newer.", "Put the Windows zip of your game (Original textures, with Extra mods) in that folder and run <code>Build_APK.bat</code> (macOS, Linux: <code>python3 make_apk.py</code>).", "Copy <code>FunkeyReborn.apk</code> to your phone (Android 7 or newer) and open it. Do not share it."],andB:"Download the Android kit",andD:"Full instructions",chips:"Included",sys:"Works on",pick:"Build your package",tabsT:"Start it on",step:"Step",fresh:"New here? Everything here is also explained in the package (START_HERE.txt).",name:"English",title:"Get FunkeyReborn",subtitle:"Pick your system and what you want, and download one package. The game and Python are inside, nothing else to install.",
  s1:"Core",s1h:"The launcher, mod loader, F8 menu, widescreen and language support.",core:"FunkeyReborn core",coreh:"Launcher, essential mods, Ruffle. Always included.",required:"required",
  s2:"Textures",s2h:"Original look, or the upscaled HD pack.",texN:"Original",texNh:"The game as it shipped. Smallest download.",hdtag:"not for Linux yet",texHh:"Upscaled artwork. A much bigger download, for Windows and macOS.",
  s3:"Extras",s3h:"Optional add-ons.",mods:"Extra mods",modsh:"Weather, day/night, seasons, comfort, cribs and more.",sdkh:"Tools, docs and examples to make your own mods and zones.",
@@ -323,7 +333,7 @@ en:{chips:"Included",sys:"Works on",pick:"Build your package",tabsT:"Start it on
  linuxnote:"Linux: if it does not start, run <code>chmod +x Play_FunkeyReborn</code> first. A Chromium-based browser gives the best window.",
  winnote:"Windows: if SmartScreen warns, choose More info, then Run anyway.",
  repo:"Source on GitHub",docs:"Docs",issues:"Report a problem",foot:"Fan project, not affiliated with the original game's publisher."},
-fr:{chips:"Inclus",sys:"Fonctionne sur",pick:"Compose ton paquet",tabsT:"Lancer sur",step:"Étape",fresh:"Nouveau ? Tout est aussi expliqué dans le paquet (START_HERE.txt).",name:"Français",title:"Télécharger FunkeyReborn",subtitle:"Choisis ton système et ce que tu veux, et télécharge un seul paquet. Le jeu et Python sont dedans, rien d'autre à installer.",
+fr:{andT:"Android (bêta)",andP:"Joue hors ligne sur ton téléphone, avec le serveur local et les mods inclus. Tu fabriques l'APK sur ton PC à partir de ta propre copie du jeu, pour ton usage personnel.",andSt:["Télécharge le kit Android et décompresse-le. Il faut Python 3.10 ou plus.", "Mets le zip Windows de ton jeu (textures originales, avec les mods supplémentaires) dans ce dossier et lance <code>Build_APK.bat</code> (macOS, Linux : <code>python3 make_apk.py</code>).", "Copie <code>FunkeyReborn.apk</code> sur ton téléphone (Android 7 ou plus) et ouvre-le. Ne le partage pas."],andB:"Télécharger le kit Android",andD:"Mode d'emploi complet",chips:"Inclus",sys:"Fonctionne sur",pick:"Compose ton paquet",tabsT:"Lancer sur",step:"Étape",fresh:"Nouveau ? Tout est aussi expliqué dans le paquet (START_HERE.txt).",name:"Français",title:"Télécharger FunkeyReborn",subtitle:"Choisis ton système et ce que tu veux, et télécharge un seul paquet. Le jeu et Python sont dedans, rien d'autre à installer.",
  s1:"Cœur",s1h:"Le lanceur, le chargeur de mods, le menu F8, le grand écran et les langues.",core:"Cœur FunkeyReborn",coreh:"Lanceur, mods essentiels, Ruffle. Toujours inclus.",required:"obligatoire",
  s2:"Textures",s2h:"Le rendu d'origine ou le pack HD amélioré.",texN:"Originales",texNh:"Le jeu tel qu'il était. Téléchargement le plus léger.",hdtag:"pas encore sur Linux",texHh:"Images améliorées. Téléchargement bien plus lourd, pour Windows et macOS.",
  s3:"Extras",s3h:"Ajouts facultatifs.",mods:"Mods supplémentaires",modsh:"Météo, jour/nuit, saisons, confort, cribs et plus.",sdkh:"Outils, docs et exemples pour créer tes mods et zones.",
@@ -337,7 +347,7 @@ fr:{chips:"Inclus",sys:"Fonctionne sur",pick:"Compose ton paquet",tabsT:"Lancer 
  linuxnote:"Linux : si ça ne démarre pas, lance d'abord <code>chmod +x Play_FunkeyReborn</code>. Un navigateur basé sur Chromium donne la meilleure fenêtre.",
  winnote:"Windows : si SmartScreen avertit, choisis Informations complémentaires, puis Exécuter quand même.",
  repo:"Code source sur GitHub",docs:"Documentation",issues:"Signaler un problème",foot:"Projet de fans, sans lien avec l'éditeur du jeu d'origine."},
-es:{chips:"Incluido",sys:"Funciona en",pick:"Crea tu paquete",tabsT:"Iniciar en",step:"Paso",fresh:"¿Nuevo? Todo esto también está explicado en el paquete (START_HERE.txt).",name:"Español",title:"Descarga FunkeyReborn",subtitle:"Elige tu sistema y lo que quieras, y descarga un solo paquete. El juego y Python van dentro, no hay que instalar nada más.",
+es:{andT:"Android (beta)",andP:"Juega sin conexión en tu teléfono, con el servidor local y los mods incluidos. Creas el APK en tu PC con tu propia copia del juego, para tu uso personal.",andSt:["Descarga el kit de Android y descomprímelo. Necesitas Python 3.10 o posterior.", "Pon el zip de Windows de tu juego (texturas originales, con los mods adicionales) en esa carpeta y ejecuta <code>Build_APK.bat</code> (macOS, Linux: <code>python3 make_apk.py</code>).", "Copia <code>FunkeyReborn.apk</code> a tu teléfono (Android 7 o posterior) y ábrelo. No lo compartas."],andB:"Descargar el kit de Android",andD:"Instrucciones completas",chips:"Incluido",sys:"Funciona en",pick:"Crea tu paquete",tabsT:"Iniciar en",step:"Paso",fresh:"¿Nuevo? Todo esto también está explicado en el paquete (START_HERE.txt).",name:"Español",title:"Descarga FunkeyReborn",subtitle:"Elige tu sistema y lo que quieras, y descarga un solo paquete. El juego y Python van dentro, no hay que instalar nada más.",
  s1:"Núcleo",s1h:"El lanzador, el cargador de mods, el menú F8, pantalla panorámica e idiomas.",core:"Núcleo de FunkeyReborn",coreh:"Lanzador, mods esenciales, Ruffle. Siempre incluido.",required:"obligatorio",
  s2:"Texturas",s2h:"El aspecto original o el paquete HD mejorado.",texN:"Originales",texNh:"El juego tal como era. La descarga más ligera.",hdtag:"aún no en Linux",texHh:"Imágenes mejoradas. Descarga mucho más grande, para Windows y macOS.",
  s3:"Extras",s3h:"Complementos opcionales.",mods:"Mods adicionales",modsh:"Clima, día/noche, estaciones, comodidad, cribs y más.",sdkh:"Herramientas, documentación y ejemplos para crear tus propios mods y zonas.",
@@ -351,7 +361,7 @@ es:{chips:"Incluido",sys:"Funciona en",pick:"Crea tu paquete",tabsT:"Iniciar en"
  linuxnote:"Linux: si no arranca, ejecuta antes <code>chmod +x Play_FunkeyReborn</code>. Un navegador basado en Chromium da la mejor ventana.",
  winnote:"Windows: si SmartScreen avisa, elige Más información y luego Ejecutar de todos modos.",
  repo:"Código en GitHub",docs:"Documentación",issues:"Informar de un problema",foot:"Proyecto de fans, sin relación con el editor del juego original."},
-de:{chips:"Enthalten",sys:"Läuft auf",pick:"Stelle dein Paket zusammen",tabsT:"Starten unter",step:"Schritt",fresh:"Neu hier? Alles steht auch im Paket (START_HERE.txt).",name:"Deutsch",title:"FunkeyReborn herunterladen",subtitle:"Wähle dein System und was du willst, und lade ein einziges Paket. Spiel und Python sind enthalten, sonst musst du nichts installieren.",
+de:{andT:"Android (Beta)",andP:"Spiele offline auf dem Handy, mit lokalem Server und Mods. Du baust die APK auf deinem PC aus deiner eigenen Kopie des Spiels, nur für dich.",andSt:["Lade das Android-Kit herunter und entpacke es. Du brauchst Python 3.10 oder neuer.", "Lege das Windows-Zip deines Spiels (Originaltexturen, mit Zusatz-Mods) in den Ordner und starte <code>Build_APK.bat</code> (macOS, Linux: <code>python3 make_apk.py</code>).", "Kopiere <code>FunkeyReborn.apk</code> auf dein Handy (Android 7 oder neuer) und öffne sie. Gib sie nicht weiter."],andB:"Android-Kit herunterladen",andD:"Vollständige Anleitung",chips:"Enthalten",sys:"Läuft auf",pick:"Stelle dein Paket zusammen",tabsT:"Starten unter",step:"Schritt",fresh:"Neu hier? Alles steht auch im Paket (START_HERE.txt).",name:"Deutsch",title:"FunkeyReborn herunterladen",subtitle:"Wähle dein System und was du willst, und lade ein einziges Paket. Spiel und Python sind enthalten, sonst musst du nichts installieren.",
  s1:"Kern",s1h:"Der Starter, der Mod-Lader, das F8-Menü, Breitbild und Sprachen.",core:"FunkeyReborn-Kern",coreh:"Starter, wichtige Mods, Ruffle. Immer enthalten.",required:"erforderlich",
  s2:"Texturen",s2h:"Originaloptik oder das hochskalierte HD-Paket.",texN:"Original",texNh:"Das Spiel wie ausgeliefert. Kleinster Download.",hdtag:"noch nicht für Linux",texHh:"Hochskalierte Grafiken. Deutlich größerer Download, für Windows und macOS.",
  s3:"Extras",s3h:"Optionale Erweiterungen.",mods:"Zusatz-Mods",modsh:"Wetter, Tag/Nacht, Jahreszeiten, Komfort, Cribs und mehr.",sdkh:"Werkzeuge, Doku und Beispiele, um eigene Mods und Zonen zu bauen.",
@@ -392,6 +402,8 @@ function render(){
   const chips=[OSNAME[os],tr("core"),s.hd?"HD":tr("texN"),s.mods?tr("mods"):null,s.sdk?"SDK":null].filter(Boolean);
   $("#chips").innerHTML=chips.map(c=>"<span>"+c+"</span>").join("");
   $("#steps").innerHTML=tr("st").map(x=>"<li><div>"+x.replace("{starter}",STARTER[os])+"</div></li>").join("");
+  $("#andsteps").innerHTML=tr("andSt").map(x=>"<li><div>"+x+"</div></li>").join("");
+  $("#andDl").href=CONFIG.androidKit;$("#andDoc").href=CONFIG.androidDoc;
   $("#osnote").innerHTML=tr(NOTE[os]);
   document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=tr(e.dataset.t));
   document.querySelector(".hero h1").dataset.text=tr("title");
